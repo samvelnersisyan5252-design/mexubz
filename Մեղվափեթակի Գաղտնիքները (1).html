@@ -1,0 +1,239 @@
+<!doctype html>
+<html lang="hy"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Մեղվափեթակի Գաղտնիքները</title>
+<style>
+:root{--bg:#F4F3FB;--card:#fff;--ink:#231E4A;--mut:#6F6B91;--hon:#FFB703;--soft:#FFF0C2;--line:#E4E1F5;--ok:#1E9E5A;--bad:#D64550;--sh:0 10px 30px rgba(35,30,74,.10);color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14122B;--card:#1F1C3F;--ink:#F2F0FF;--mut:#A9A5D0;--soft:#3B3320;--line:#34306A;--sh:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#14122B;--card:#1F1C3F;--ink:#F2F0FF;--mut:#A9A5D0;--soft:#3B3320;--line:#34306A;--sh:0 10px 30px rgba(0,0,0,.35);color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 system-ui,"Noto Sans Armenian","Segoe UI",Arial,sans-serif}
+.wrap{max-width:1040px;margin:0 auto;padding:16px}
+.card{background:var(--card);border-radius:24px;box-shadow:var(--sh);padding:22px}
+.top{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.pill{background:var(--soft);border-radius:99px;padding:5px 14px;font-weight:700;font-size:14px}
+.chips{display:flex;gap:8px;flex-wrap:wrap;margin-left:auto}
+.chip{padding:6px 12px;border-radius:14px;background:var(--line);font-weight:700;font-size:14px;transition:all .25s}
+.chip.on{background:var(--hon);color:#231E4A;transform:translateY(-2px)}
+.bar{height:6px;background:var(--line);border-radius:9px;overflow:hidden;margin-top:14px}
+.bar i{display:block;height:100%;background:var(--hon);border-radius:9px;transition:width .6s}
+.btn{border:0;border-radius:14px;padding:12px 20px;font:inherit;font-weight:700;cursor:pointer;background:var(--hon);color:#231E4A;transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}.btn.sec{background:var(--line);color:var(--ink)}
+.btn:disabled{opacity:.45;cursor:not-allowed;transform:none}
+:focus-visible{outline:3px solid var(--hon);outline-offset:2px}
+.main{display:grid;grid-template-columns:250px 1fr;gap:18px;margin-top:16px;align-items:start}
+@media(max-width:760px){.main{grid-template-columns:1fr}}
+.hero{text-align:center}.hero svg{width:100%;max-width:200px;animation:float 3s ease-in-out infinite}
+.hero .nm{font-weight:700;color:var(--mut);font-size:14px}
+.bubble{background:var(--soft);border-radius:16px;padding:10px 14px;font-weight:600;margin-bottom:12px;position:relative;font-size:15px}
+.bubble:after{content:"";position:absolute;bottom:-8px;left:50%;margin-left:-8px;border:8px solid transparent;border-bottom:0;border-top-color:var(--soft)}
+.hop svg{animation:hop .8s}.shake svg{animation:shake .6s}
+.wing{transform-box:fill-box;transform-origin:50% 100%;animation:flap .16s infinite alternate}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes hop{30%{transform:translateY(-26px) scale(1.06)}60%{transform:translateY(0)}80%{transform:translateY(-8px)}}
+@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+@keyframes flap{to{transform:scaleX(.8)}}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+@keyframes fade{from{opacity:0}}
+.steam{animation:puff 1s ease-out infinite}.hrt{animation:puff 1.8s ease-out infinite}.trem{animation:trem .1s infinite alternate}
+@keyframes puff{from{transform:translateY(10px);opacity:.9}to{transform:translateY(-16px);opacity:0}}
+@keyframes trem{to{transform:translateX(2px)}}
+.gauge{position:relative;height:8px;border-radius:9px;background:linear-gradient(90deg,#3DBE7A,#FFD54F 50%,#E5384B);margin:12px 8px 4px}
+.gauge i{position:absolute;top:-5px;width:16px;height:16px;border-radius:50%;background:var(--card);border:3px solid var(--ink);box-sizing:border-box;transform:translateX(-50%);transition:left .5s}
+.gl{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);padding:0 4px}
+.crack{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:20}
+.crack path{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;animation:draw 1.2s ease-out forwards}
+.crack .d{stroke:#000;stroke-width:1.4;opacity:.55}.crack .w{stroke:#fff;stroke-width:.5}
+.crack.still{opacity:.5}.crack.still path{animation:none;stroke-dashoffset:0}
+.crack rect{fill:#fff;animation:flash .5s ease-out forwards}
+.quake{animation:quake .4s 5}
+.warn{color:var(--bad);font-weight:700;font-size:13px;margin-top:8px}
+@keyframes draw{to{stroke-dashoffset:0}}@keyframes flash{from{opacity:.8}to{opacity:0}}
+@keyframes quake{25%{transform:translate(-6px,3px)}75%{transform:translate(6px,-3px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.turn{color:var(--mut);font-weight:600}.qt{font-size:21px;line-height:1.45;margin:6px 0 14px}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:12px;align-items:center;text-align:left;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:inherit;font:inherit;cursor:pointer;transition:all .15s}
+.opt:hover{border-color:var(--hon);transform:translateX(3px)}
+.opt b{width:30px;height:30px;border-radius:10px;background:var(--soft);display:grid;place-items:center;flex:none}
+.opt:disabled{opacity:.3;cursor:not-allowed;transform:none}
+.ans{width:100%;box-sizing:border-box;font:inherit;font-size:22px;text-align:center;padding:14px;border-radius:16px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.msg{color:var(--bad);min-height:22px;font-weight:600}
+.hint{background:var(--soft);border-radius:14px;padding:10px 14px;margin:8px 0;font-weight:600}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
+.res{font-weight:700;margin:4px 0}.res.ok{color:var(--ok)}.res.no{color:var(--bad)}
+.ex{color:var(--mut);margin:6px 0 16px}
+.ov{position:fixed;inset:0;background:rgba(20,15,50,.55);display:grid;place-items:center;padding:calc(16px + env(safe-area-inset-top,0px)) 16px calc(16px + env(safe-area-inset-bottom,0px));animation:fade .2s;z-index:9}
+.modal{width:min(580px,100%);max-height:100%;overflow:auto;animation:rise .25s}
+.items{display:grid;gap:10px;margin:14px 0}
+.it{display:flex;gap:12px;align-items:center;padding:12px;border:2px solid var(--line);border-radius:16px}
+.it .ic{font-size:26px;width:46px;height:46px;border-radius:14px;background:var(--soft);display:grid;place-items:center;flex:none}
+.it p{margin:0;font-size:14px;color:var(--mut)}.it div{flex:1}
+.mode{display:flex;gap:8px;flex-wrap:wrap;margin:10px 0}
+.mode .btn{padding:10px 16px}.mode .btn.off{background:var(--line);color:var(--ink)}
+.nm-in{display:block;width:100%;box-sizing:border-box;margin:8px 0;padding:12px 14px;font:inherit;border-radius:14px;border:2px solid var(--line);background:var(--card);color:var(--ink)}
+.rank{font-size:19px;font-weight:700;margin:8px 0}
+.shopbar{display:flex;align-items:center;gap:12px}
+</style></head><body><div class="wrap" id="app"></div>
+<script>
+const D=[{"name": "Ծաղկափոշու հավաք", "points": 10, "questions": [{"text": "Քանի՞ աչք ունի մեղուն, և ինչպե՞ս են դրանք դասավորված նրա գլխի վրա։", "answer": "5 աչք (2 մեծ՝ գլխի կողքերին, 3 փոքր՝ գլխի վերևում)", "explanation": "Մեծ աչքերը օգնում են տեսնել առարկաներն ու գույները, իսկ վերևի 3 փոքր աչքերը՝ կողմնորոշվել արևի լույսով։", "options": ["5 աչք (2 մեծ՝ գլխի կողքերին, 3 փոքր՝ գլխի վերևում)", "2 աչք՝ գլխի կողքերին", "3 աչք՝ միայն գլխի վերևում", "7 աչք՝ երկու շարքով"], "accepted": [], "hint": ""}, {"text": "Ինչպե՞ս է մեղուն հաղորդակցվում փեթակի մյուս անդամների հետ՝ ծաղիկներով հարուստ վայրի ուղղությունն ու հեռավորությունը ցույց տալու համար։", "answer": "Պարով (հատուկ շարժումներով)", "explanation": "Փեթակ վերադառնալով՝ մեղուն կատարում է հատուկ շարժումներ («պար»), որոնցով մյուսներին ցույց է տալիս ուղղությունը և հեռավորությունը։", "options": ["Պարով (հատուկ շարժումներով)", "Բարձր բզզոցով", "Գույնը փոխելով", "Թագուհու հրամանով"], "accepted": [], "hint": ""}, {"text": "Ո՞ր գույներն են մեղուները կարողանում տարբերել և ո՞ր գույնը լավ չեն տեսնում։", "answer": "Կապույտը, դեղինը և ուլտրամանուշակագույնը. լավ չեն տարբերում կարմիրը", "explanation": "Մեղուների տեսողությունը հարմարված է ծաղիկները գտնելուն, իսկ կարմիրը նրանց համար լավ չի տարբերվում։", "options": ["Կապույտը, դեղինը և ուլտրամանուշակագույնը. լավ չեն տարբերում կարմիրը", "Կարմիրը լավ են տարբերում, կապույտը՝ վատ", "Տեսնում են միայն սևն ու սպիտակը", "Բոլոր գույները տարբերում են նույն չափով"], "accepted": [], "hint": ""}, {"text": "Վայրկյանում մոտավորապես քանի՞ անգամ են մեղուները թափահարում իրենց թևերը։", "answer": "Մոտ 200–230 անգամ", "explanation": "Մեկ վայրկյանում թևերի այս արագ թափահարումն է ստեղծում բզզոցը և ապահովում թռիչքը։", "options": ["Մոտ 200–230 անգամ", "Մոտ 10–20 անգամ", "Մոտ 50–60 անգամ", "Ավելի քան 1000 անգամ"], "accepted": [], "hint": ""}, {"text": "Ո՞ր զգայարանի միջոցով են մեղուները ճանաչում ծաղիկներին և տարբերում իրենց ընտանիքի անդամներին օտար մեղուներից։", "answer": "Հոտառությամբ (հոտով)", "explanation": "Հոտերի միջոցով մեղուները ճանաչում են ծաղիկներին և տարբերում իրենց ընտանիքի անդամներին օտար մեղուներից։", "options": ["Հոտառությամբ (հոտով)", "Միայն տեսողությամբ", "Լսողությամբ", "Թևերի չափով"], "accepted": [], "hint": ""}, {"text": "Ո՞րն է փեթակում թագուհու հիմնական գործառույթը, և որքա՞ն կարող է նա ապրել։", "answer": "Ձվադրությունը. կարող է ապրել մի քանի տարի", "explanation": "Թագուհին ապահովում է փեթակի սերնդի շարունակականությունը և ապրում է մի քանի տարի։", "options": ["Ձվադրությունը. կարող է ապրել մի քանի տարի", "Նեկտար հավաքելը. ապրում է մի քանի շաբաթ", "Փեթակը պաշտպանելը. ապրում է մեկ ամիս", "Մեղրաբջիջ կառուցելը. ապրում է մեկ օր"], "accepted": [], "hint": ""}, {"text": "Ի՞նչ հիմնական աշխատանքներ են բաժանված փեթակի մեղուների միջև։", "answer": "Նեկտարի հավաքում, թրթուրների խնամք և փեթակի պահպանություն", "explanation": "Փեթակում յուրաքանչյուր մեղու կատարում է իր դերը՝ ընդհանուր գործը կազմակերպելու համար։", "options": ["Նեկտարի հավաքում, թրթուրների խնամք և փեթակի պահպանություն", "Բոլոր մեղուները նույն գործն են անում", "Աշխատում է միայն թագուհին", "Միայն մեղր արտադրելը, այլ գործ չկա"], "accepted": [], "hint": ""}, {"text": "Ինչպե՞ս են մեղուները միասին պահպանում փեթակի անհրաժեշտ ջերմաստիճանը։", "answer": "Միասին հավաքվելով և միմյանց ջերմություն փոխանցելով", "explanation": "Միասին հավաքվելով՝ մեղուները փոխանցում են ջերմությունը և պահպանում փեթակի անհրաժեշտ ջերմաստիճանը։", "options": ["Միասին հավաքվելով և միմյանց ջերմություն փոխանցելով", "Յուրաքանչյուրը թռչում է առանձին", "Փեթակը ջրով են փակում", "Միայն թագուհին է տաքացնում փեթակը"], "accepted": [], "hint": ""}, {"text": "Ի՞նչ են անում մեղուները վտանգի դեպքում՝ մյուսներին զգուշացնելու համար։", "answer": "Հատուկ հոտային նյութեր են արտազատում", "explanation": "Վտանգի դեպքում արտազատվող հոտային նյութերը զգուշացնում են փեթակի մյուս մեղուներին։", "options": ["Հատուկ հոտային նյութեր են արտազատում", "Բարձր ճչում են", "Գունավոր ազդանշաններ են տալիս", "Լուռ փախչում են փեթակից"], "accepted": [], "hint": ""}, {"text": "Որքա՞ն մեղր է արտադրում մեկ աշխատավոր մեղուն իր ամբողջ կյանքի ընթացքում։", "answer": "Թեյի գդալի 1/12-րդ մասը", "explanation": "Աշխատավոր մեղուն իր ամբողջ կյանքում արտադրում է մոտավորապես թեյի գդալի 1/12-րդ մասը մեղր։", "options": ["Թեյի գդալի 1/12-րդ մասը", "Մեկ ամբողջ թեյի գդալ", "Մեկ ճաշի գդալ", "Մեկ լիտր"], "accepted": [], "hint": ""}]}, {"name": "Նեկտարի վերամշակում", "points": 20, "questions": [{"text": "Քանի՞ աշխատավոր մեղվի ամբողջ կյանքի աշխատանք է պահանջվում՝ 3 թեյի գդալ մեղր ստանալու համար։", "answer": "36 մեղու", "explanation": "1 թեյի գդալի համար պետք է 12 մեղու (12 · 1/12 = 1), իսկ 3 թեյի գդալի համար՝ 3 · 12 = 36 մեղու։", "options": null, "accepted": [[36]], "hint": "Ամեն մեղու արտադրում է թեյի գդալի 1/12-ը։ Գտիր՝ քանի մեղու է պետք 1 գդալի համար, ապա՝ 3-ի։"}, {"text": "Եթե մեղուն վայրկյանում թևերը թափահարում է միջինում 220 անգամ, քանի՞ թափահարում կկատարի նա 2 րոպեում։", "answer": "26 400 թափահարում", "explanation": "2 րոպեն = 120 վայրկյան. 220 · 120 = 26 400։", "options": null, "accepted": [[26400]], "hint": "Նախ րոպեները դարձրու վայրկյաններ, ապա բազմապատկիր 220-ով։"}, {"text": "Եթե 1 թեյի գդալ մեղրը կշռում է 6 գրամ, քանի՞ գրամ մեղր է արտադրում մեկ մեղուն իր ամբողջ կյանքում, և քանի՞ մեղու է պետք 600 գրամ մեղր ստանալու համար։ (Գրիր երկու թիվը)", "answer": "Մեկ մեղուն՝ 0.5 գրամ, 600 գրամի համար՝ 1200 մեղու", "explanation": "Մեկ մեղուն արտադրում է 6 / 12 = 0.5 գ։ 600 գ ստանալու համար պետք է 600 / 0.5 = 1200 մեղու։", "options": null, "accepted": [[0.5, 1200]], "hint": "Մեկ մեղվի մեղրը = 6 գ · 1/12։ Հետո՝ 600 գ ÷ այդ քանակը։"}, {"text": "Մեղուն 60 կմ ճանապարհն անցել է 20 կմ/ժ արագությամբ, իսկ 48 կմ ճանապարհը՝ նույնքան ժամանակում։ Որքա՞ն էր նրա արագությունը երկրորդ դեպքում։", "answer": "16 կմ/ժ", "explanation": "Ժամանակը՝ 60 / 20 = 3 ժամ։ Երկրորդ դեպքում արագությունը՝ 48 / 3 = 16 կմ/ժ։", "options": null, "accepted": [[16]], "hint": "Նախ գտիր ժամանակը՝ t = 60 / 20, ապա v = 48 / t։"}, {"text": "Մեղվաընտանիքը հավաքել է 40 կգ նեկտար, որում ջրի պարունակությունը 70% է։ Քանի՞ կգ չոր նյութ կա այդ նեկտարում։", "answer": "12 կգ", "explanation": "Չոր նյութը կազմում է 100% − 70% = 30% (0.3). 40 · 0.3 = 12 կգ։", "options": null, "accepted": [[12]], "hint": "Չոր նյութի մասնաբաժինը = 100% − 70%։ Բազմապատկիր 40 կգ-ով։"}, {"text": "Նախորդ խնդրի տվյալներով (40 կգ նեկտարից 25 կգ ջուր գոլորշացնելուց հետո) քանի՞ կգ պատրաստի մեղր է մնում փեթակում։", "answer": "15 կգ", "explanation": "Սկզբնական 40 կգ-ից գոլորշացել է 25 կգ ջուր, մնացել է 40 − 25 = 15 կգ պատրաստի մեղր։", "options": null, "accepted": [[15]], "hint": "Պատրաստի մեղր = սկզբնական նեկտար − գոլորշացած ջուր։"}, {"text": "Եթե մեղվի սեփական արագությունը 10 կմ/ժ է, իսկ քամու արագությունը՝ 2 կմ/ժ, քանի՞ ժամում մեղուն կանցնի 6 կմ քամու ուղղությամբ և քանի՞ ժամում՝ քամուն հակառակ։ (Գրիր երկու թիվը)", "answer": "Քամու ուղղությամբ՝ 0.5 ժամ (30 րոպե), քամուն հակառակ՝ 0.75 ժամ (45 րոպե)", "explanation": "Քամու ուղղությամբ՝ 6 / (10 + 2) = 6 / 12 = 0.5 ժամ։ Քամուն հակառակ՝ 6 / (10 − 2) = 6 / 8 = 0.75 ժամ։", "options": null, "accepted": [[0.5, 0.75], [30, 45]], "hint": "Քամու ուղղությամբ արագությունները գումարվում են, հակառակ ուղղությամբ՝ հանվում. t = 6 / v։"}, {"text": "Առաջին մեղվաընտանիքը տարածքից նեկտարը հավաքում է 10 օրում, երկրորդը՝ 15 օրում։ Աշխատանքի ո՞ր մասը կկատարեն նրանք միասին 1 օրում։", "answer": "1/6 մասը", "explanation": "1/10 + 1/15 = (3 + 2)/30 = 5/30 = 1/6 մասը։", "options": null, "accepted": [[0.16666666666666666]], "hint": "Գումարիր յուրաքանչյուրի օրական մասը՝ 1/10 + 1/15։"}, {"text": "Մեղրաբջիջներ կառուցող երկու խմբերից առաջինը 1 ժամում կառուցում է 200 բջիջ, երկրորդը՝ 300 բջիջ։ Քանի՞ բջիջ նրանք կկառուցեն միասին 4 ժամում։", "answer": "2000 բջիջ", "explanation": "Միասին 1 ժամում՝ 200 + 300 = 500 բջիջ։ 4 ժամում՝ 500 · 4 = 2000 բջիջ։", "options": null, "accepted": [[2000]], "hint": "Նախ գումարիր երկու խմբերի արագությունները 1 ժամում, ապա բազմապատկիր 4-ով։"}, {"text": "Նախորդ խնդրի պայմանով՝ քանի՞ ժամ ավելի շատ ժամանակ է ծախսում առաջին խումբը (200 բջիջ/ժամ) 1000 մեղրաբջիջ կառուցելու համար, քան երկրորդ խումբը (300 բջիջ/ժամ)։", "answer": "1 և 2/3 ժամ (1 ժամ 40 րոպե)", "explanation": "Առաջին խումբը՝ 1000 / 200 = 5 ժամ, երկրորդը՝ 1000 / 300 = 3 և 1/3 ժամ։ Տարբերությունը՝ 5 − 3 և 1/3 = 1 և 2/3 ժամ։", "options": null, "accepted": [[1.6666666666666667], [1, 0.6666666666666666], [1, 40], [100]], "hint": "Գտիր երկու ժամանակները՝ 1000/200 և 1000/300, ապա հանիր։"}]}, {"name": "Ոսկե մեղրահաց", "points": 40, "questions": [{"text": "Առաջին մեղվաընտանիքը հավաքել է 45 կգ նեկտար՝ 80% ջրի պարունակությամբ, իսկ երկրորդը՝ 35 կգ նեկտար՝ 60% ջրի պարունակությամբ։ Նրանք ամբողջ նեկտարը լցրին ընդհանուր մեղրահացերի մեջ և գոլորշացրին այնքան ջուր, մինչև ստացված ամբողջ մեղրի մեջ ջրի պարունակությունը դարձավ 20%։ Քանի՞ կգ ջուր գոլորշացրին մեղուները, և ո՞ր տոկոսով նվազեց նեկտարի ընդհանուր սկզբնական զանգվածը։ (Գրիր երկու թիվը)", "answer": "Գոլորշացրել են 51.25 կգ ջուր, զանգվածը նվազել է 64.0625%-ով", "explanation": "Ընդհանուր նեկտարը՝ 45 + 35 = 80 կգ։ Չոր նյութը՝ 45 · 0.2 + 35 · 0.4 = 9 + 14 = 23 կգ։ Մեղրում չոր նյութը 80% է (0.8), ուստի մեղրի զանգվածը՝ 23 / 0.8 = 28.75 կգ։ Գոլորշացված ջուրը՝ 80 − 28.75 = 51.25 կգ։ Նվազման տոկոսը՝ (51.25 / 80) · 100% = 64.0625%։", "options": null, "accepted": [[51.25, 64.0625]], "hint": "Չոր նյութի զանգվածը չի փոխվում. 0.2·45 + 0.4·35 = 0.8·M, որտեղ M-ը պատրաստի մեղրի զանգվածն է։"}, {"text": "Մեղուն փեթակից թռավ դեպի 15 կմ հեռավորությամբ գտնվող ծաղկամարգը՝ սկզբում 9 կմ թռչելով քամու ուղղությամբ, իսկ մնացած 6 կմ-ը՝ առանց քամու։ Հետադարձ ճանապարհին նա ամբողջ 15 կմ-ն անցավ քամուն հակառակ՝ ծախսելով 34 րոպե (17/30 ժամ) ավելի շատ ժամանակ, քան դեպի ծաղկամարգ գնալիս։ Գտնել մեղվի սեփական արագությունը, եթե քամու արագությունը 3 կմ/ժ է։", "answer": "12 կմ/ժ", "explanation": "Հավասարումը՝ 15/(v − 3) − (9/(v + 3) + 6/v) = 17/30։ Լուծումը՝ v = 12 կմ/ժ (ստուգում՝ 15/9 − (9/15 + 6/12) = 5/3 − (3/5 + 1/2) = 5/3 − 11/10 = 17/30)։", "options": null, "accepted": [[12]], "hint": "15/(v − 3) − (9/(v + 3) + 6/v) = 17/30, որտեղ v-ն մեղվի սեփական արագությունն է։"}, {"text": "Երկու մեղվաընտանիք միասին ամբողջ տարածքի նեկտարը հավաքում են 6 օրում։ Սակայն նրանք միասին աշխատեցին միայն 2 օր, որից հետո առաջին ընտանիքը դադարեցրեց աշխատանքը, իսկ երկրորդ ընտանիքը միայնակ ավարտեց մնացած գործը 10 օրում։ Այնուհետև նրանք նույն չափի երկրորդ տարածքի նեկտարը հավաքելու համար աշխատեցին հերթով՝ սկզբում միայն առաջին ընտանիքը աշխատեց 5 օր, ապա միայն երկրորդը՝ 3 օր։ Տարածքի ո՞ր մասը մնաց չհավաքված։", "answer": "3/10 (կամ 30%) մասը", "explanation": "2 օրում միասին արեցին 2/6 = 1/3 մասը, մնաց 2/3 մասը, որը երկրորդը արեց 10 օրում (օրական՝ 2/30 = 1/15, ամբողջը՝ 15 օրում)։ Առաջինի օրական արտադրողականությունը՝ 1/6 − 1/15 = 1/10 (ամբողջը՝ 10 օրում)։ Երկրորդ տարածքում արվածը՝ 5 · (1/10) + 3 · (1/15) = 1/2 + 1/5 = 7/10։ Մնաց՝ 1 − 7/10 = 3/10 մասը։", "options": null, "accepted": [[0.3], [30]], "hint": "Թող a և b-ն օրական արտադրողականություններն են. a + b = 1/6 և 2(a + b) + 10b = 1։ Հետո՝ 1 − (5a + 3b)։"}, {"text": "Մեղուների երկու խմբից առաջինը 2400 մեղրաբջիջ կառուցում է 2 ժամով ավելի արագ, քան երկրորդ խումբը։ Եթե նրանք միասին աշխատեն 3 ժամ, ապա կկառուցեն այնքան մեղրաբջիջ, որքան առաջին խումբը կկառուցեր 5 ժամում՝ 100 բջջով ավելի։ Քանի՞ մեղրաբջիջ է կառուցում յուրաքանչյուր խումբը 1 ժամում, և քանի՞ ժամում երկուսով միասին կկառուցեն 7000 բջիջ։ (Գրիր երեք թիվը՝ առաջին խումբ, երկրորդ խումբ, ժամեր)", "answer": "Առաջին խումբը՝ 400 բջիջ/ժամ, երկրորդը՝ 300 բջիջ/ժամ, 7000 բջիջ միասին կկառուցեն 10 ժամում", "explanation": "2400/y − 2400/x = 2 և 3(x + y) = 5x + 100։ Լուծելով համակարգը՝ x = 400, y = 300։ Միասին 1 ժամում՝ 400 + 300 = 700 բջիջ. 7000 / 700 = 10 ժամ։", "options": null, "accepted": [[400, 300, 10]], "hint": "2400/y − 2400/x = 2 և 3(x + y) = 5x + 100, որտեղ x-ը և y-ը առաջին և երկրորդ խմբերի արտադրողականություններն են։"}, {"text": "Հայտնի է, որ 1 աշխատավոր մեղուն իր ամբողջ կյանքում արտադրում է 0.5 գ պատրաստի մեղր (թեյի գդալի 1/12-րդ մասը)։ Փեթակի մեղուները հավաքեցին 80% ջրայնությամբ նեկտար, որից ջրի գոլորշացումից հետո ստացվեց 20% ջրայնությամբ մեղր՝ ընդամենը 4000 մեղվի ամբողջ կյանքի աշխատանքին համարժեք քանակությամբ։ Հայտնի է նաև, որ այդ նեկտարը բերվել է 12 կմ հեռավորությունից՝ 2 երթով, որոնցից առաջինի ժամանակ մեղուները թռել են 12 կմ/ժ միջին արագությամբ, իսկ երկրորդի ժամանակ՝ քամու պատճառով 4 կմ/ժ-ով ավելի դանդաղ։ Քանի՞ կգ նեկտար էին հավաքել մեղուները սկզբում, և քանի՞ ժամ է տևել նրանց երկու թռիչքների ընդհանուր ժամանակը։ (Գրիր երկու թիվը)", "answer": "Սկզբնական նեկտարը՝ 8 կգ, ընդհանուր թռիչքի ժամանակը՝ 2.5 ժամ", "explanation": "Մեղրի զանգվածը՝ 4000 · 0.5 գ = 2000 գ = 2 կգ։ Չոր նյութը՝ 2 · 0.8 = 1.6 կգ։ Սկզբնական նեկտարը՝ 1.6 / 0.2 = 8 կգ։ Թռիչքների ժամանակը՝ 12/12 + 12/(12 − 4) = 1 + 12/8 = 1 + 1.5 = 2.5 ժամ։", "options": null, "accepted": [[8, 2.5]], "hint": "Չոր նյութը նույնն է. 0.2·N = 0.8·(4000 · 0.5 գ), որտեղ N-ը նեկտարի զանգվածն է։ Ժամանակը՝ t = 12/v₁ + 12/v₂։"}]}];
+const TOTAL=D.reduce((a,p)=>a+p.questions.length,0),L='ABCD';
+const flat=D.flatMap((ph,pi)=>ph.questions.map(q=>({ph,pi,q})));
+const ITEMS=[
+{id:'hint',n:'Հուշում',c:150,i:'💡',d:'Բացում է հուշում ընթացիկ հարցի համար (թեստում՝ հանում է երկու սխալ տարբերակ)։'},
+{id:'double',n:'Կրկնակի միավոր',c:200,i:'×2',d:'Հաջորդ ճիշտ պատասխանի միավորները կրկնապատկվում են։'},
+{id:'insure',n:'Սխալի ապահովագրություն',c:120,i:'🛡️',d:'Սխալի դեպքում տալիս է ևս մեկ փորձ։ Ակտիվ է մինչև օգտագործվի։'},
+{id:'crown',n:'Ոսկե թագ Բզզիկի համար',c:180,i:'👑',d:'Թագը երևում է հերոսի վրա խաղի ընթացքում։'},
+{id:'glasses',n:'Ակնոց Բզզիկի համար',c:180,i:'👓',d:'Ակնոցը երևում է հերոսի վրա խաղի ընթացքում։'}];
+const NAMES={bzz:'Բզզիկ',queen:'Թագուհի Մեղու',guard:'Ոսկե Մեղրահացի Պահապան'};
+let S={screen:'start',n:1,names:[],shop:false,anim:'',rage:0};
+const $=s=>document.querySelector(s),cur=()=>S.players[S.turn],cq=()=>flat[S.qi];
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const nums=t=>(t.replace(/(\d),(?=\d{3}(?!\d))/g,'$1').match(/\d+(?:[.,]\d+)?(?:\/\d+)?/g)||[]).map(x=>{if(x.includes('/')){const[a,b]=x.split('/');return +a.replace(',','.')/ +b.replace(',','.')}return +x.replace(',','.')});
+const same=(v,acc)=>acc.some(o=>o.length===v.length&&o.every((y,i)=>Math.abs(v[i]-y)<=Math.max(1e-6,1e-3*Math.abs(y))));
+
+let uid=0;
+function bee(kind,mood,p={}){
+ const id='c'+(++uid),happy=mood==='happy'||mood==='cheer',t=mood==='think',ink='#231E4A',R=kind==='queen'?0:(S.rage||0),a=Math.max(R,0),k=Math.max(-R,0),body=kind==='queen'?'#FFC21A':a>0?['#FFB703','#FFA000','#FF8A00','#FF6A2B','#F0402E'][Math.min(a,4)]:k>0?'#FFC933':'#FFB703';
+ const eyes=happy?`<path d="M68 94q12-14 24 0M108 94q12-14 24 0" fill="none" stroke="${ink}" stroke-width="4.5" stroke-linecap="round"/>`
+ :`<circle cx="80" cy="92" r="12" fill="#fff"/><circle cx="120" cy="92" r="12" fill="#fff"/><circle cx="${t?85:81}" cy="${t?87:93}" r="6" fill="${ink}"/><circle cx="${t?125:121}" cy="${t?87:93}" r="6" fill="${ink}"/>`;
+ const brow=a>0&&!happy?`<path d="M60 ${72-a}l30 ${8+a*2}M140 ${72-a}l-30 ${8+a*2}" stroke="${ink}" stroke-width="${4+a*.6}" stroke-linecap="round"/>`:t?`<path d="M66 70l24-6M110 64l24 6" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`:mood==='sad'?`<path d="M68 70l22 8M132 70l-22 8" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`:'';
+ const line=d=>`<path d="${d}" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/>`;
+ const mouth=a>0&&!happy?(a>=3?`<path d="M82 122h36l-4-12h-28z" fill="#B3263E"/><path d="M90 112v8M100 112v8M110 112v8" stroke="#fff" stroke-width="2"/>`:line(`M86 ${118+a}q14 ${-8-a} 28 0`)):happy?'<path d="M84 108q16 22 32 0z" fill="#B3263E"/>':t?line('M91 114h18'):mood==='sad'?line('M86 122q14-12 28 0'):k>0?line('M84 108q16 16 32 0'):line('M88 110q12 10 24 0');
+ const arms=mood==='cheer'?`<path d="M44 130q-24-8-24-36M156 130q24-8 24-36" stroke="${ink}" stroke-width="6" fill="none" stroke-linecap="round"/>`:'';
+ let x='';
+ if(kind==='queen')x=`<path d="M64 66l8-32 20 18 8-26 8 26 20-18 8 32z" fill="#FFD54F" stroke="#C99700" stroke-width="3" stroke-linejoin="round"/><circle cx="100" cy="56" r="5" fill="#E91E63"/><path d="M70 84l-7-5M130 84l7-5" stroke="${ink}" stroke-width="3" stroke-linecap="round"/>`;
+ if(kind==='guard')x=`<path d="M54 88a46 46 0 0 1 92 0z" fill="#9AA5B1" stroke="#5F6B78" stroke-width="3"/><path d="M100 42q-16-22 12-26q-12 10-2 26z" fill="#E5384B"/><polygon points="14,130 34,118 54,130 54,156 34,168 14,156" fill="#FFD54F" stroke="#C99700" stroke-width="3"/><polygon points="26,134 34,129 42,134 42,152 34,157 26,152" fill="none" stroke="#C99700" stroke-width="3"/>`;
+ if(kind==='bzz'&&p.crown)x+=`<path d="M72 64l8-26 20 16 20-16 8 26z" fill="#FFD54F" stroke="#C99700" stroke-width="3" stroke-linejoin="round"/>`;
+ if(kind==='bzz'&&p.glasses)x+=`<g fill="rgba(160,210,255,.3)" stroke="${ink}" stroke-width="4"><circle cx="80" cy="92" r="17"/><circle cx="120" cy="92" r="17"/><path d="M97 92h6" fill="none"/></g>`;
+ if(a>=2)x+=`<g class="steam"><circle cx="44" cy="46" r="8" fill="#fff" opacity=".85"/><circle cx="156" cy="46" r="8" fill="#fff" opacity=".85"/>${a>=3?'<circle cx="60" cy="30" r="6" fill="#fff" opacity=".85"/><circle cx="140" cy="30" r="6" fill="#fff" opacity=".85"/>':''}</g>`;
+ if(k>=1)x+=`<text class="hrt" x="150" y="46" font-size="24" fill="#FF5C8A">♥</text><text class="hrt" x="36" y="56" font-size="18" fill="#FF5C8A" style="animation-delay:.7s">♥</text>`;
+ if(k>=3)x+=`<ellipse cx="100" cy="28" rx="30" ry="8" fill="none" stroke="#FFD54F" stroke-width="5"/>`;
+ const wing=(cx,r)=>`<g transform="rotate(${r} ${cx} 66)"><ellipse class="wing" cx="${cx}" cy="66" rx="20" ry="34" fill="#BFE3FF" opacity=".8"/></g>`;
+ return `<svg viewBox="0 0 200 190" role="img" aria-label="${NAMES[kind]}"><defs><clipPath id="${id}"><ellipse cx="100" cy="118" rx="58" ry="62"/></clipPath></defs><g class="${a>=3?'trem':''}">
+<ellipse cx="100" cy="183" rx="40" ry="6" fill="#000" opacity=".08"/>${wing(52,-28)}${wing(148,28)}
+<path d="M86 60Q76 36 64 30M114 60Q124 36 136 30" fill="none" stroke="${ink}" stroke-width="4" stroke-linecap="round"/><circle cx="64" cy="30" r="5" fill="${ink}"/><circle cx="136" cy="30" r="5" fill="${ink}"/>${arms}
+<ellipse cx="100" cy="118" rx="58" ry="62" fill="${body}"/>
+<g clip-path="url(#${id})"><rect x="30" y="142" width="140" height="14" fill="${ink}"/><rect x="30" y="164" width="140" height="14" fill="${ink}"/></g>
+<circle cx="66" cy="110" r="${8+k}" fill="#FF8A80" opacity="${Math.min(.95,.6+k*.1)}"/><circle cx="134" cy="110" r="${8+k}" fill="#FF8A80" opacity="${Math.min(.95,.6+k*.1)}"/>${brow}${eyes}${mouth}${x}${t?`<text x="150" y="44" font-size="30" font-weight="800" fill="#FFB703">?</text>`:''}</g></svg>`;
+}
+const gauge=()=>`<div class="gauge"><i style="left:${((S.rage||0)+3)/7*100}%"></i></div><div class="gl"><span>Բարի</span><span>Բարկացած</span></div>`;
+function hero(kind,mood,msg,anim=''){S.hero={kind,mood,msg};S.anim=anim}
+const heroHTML=()=>{const h=S.hero,p=h.kind==='bzz'?cur()||{}:{};return `<div class="card hero ${S.anim}"><div class="bubble">${esc(h.msg)}</div>${bee(h.kind,h.mood,S.players&&h.kind==='bzz'?(S.screen==='game'?(S.phase==='reveal'?S.players[S.shopFor||0]:cur()):{}):{})}<div class="nm">${NAMES[h.kind]}</div>${h.kind==='queen'?'':gauge()+(S.rage>=4?'<div class="warn">Զգուշացում՝ ևս մեկ սխալ, և էկրանը կճաքի։</div>':'')}</div>`};
+
+function startHTML(){
+ const ph=Array.from({length:S.n},(_,i)=>S.n===1?'Խաղացող':'Թիմ '+(i+1));
+ return `<div class="main"><div class="card hero">${bee('bzz','idle')}<div class="nm">Բզզիկ</div></div>
+<div class="card"><h1 style="margin:0">Մեղվափեթակի Գաղտնիքները</h1><p class="ex">25 հարց, 3 փուլ։ Հավաքիր միավորներ և ծախսիր դրանք «Մեղրի խանութում»։</p>
+<div class="mode">${[1,2,3,4].map(n=>`<button class="btn ${S.n===n?'':'off'}" data-act="mode" data-n="${n}">${n===1?'Անհատական':n+' թիմ'}</button>`).join('')}</div>
+${ph.map((d,i)=>`<input class="nm-in" placeholder="${d}" value="${esc(S.names[i]||'')}" maxlength="24">`).join('')}
+<p class="ex">Փուլ 1՝ 10 միավոր · Փուլ 2՝ 20 միավոր · Փուլ 3՝ 40 միավոր։ Փուլ 3-ում «Թագուհու օգնությունը» անվճար է մեկ անգամ, բայց ճիշտ պատասխանը կես միավոր է։</p>
+<button class="btn" data-act="start">Սկսել խաղը</button></div></div>`;
+}
+function gameHTML(){
+ const{ph,pi,q}=cq(),p=cur(),rev=S.phase==='reveal';
+ const chips=S.players.map((x,i)=>`<span class="chip ${!rev&&i===S.turn?'on':''}">${esc(x.name)} · ${x.score}${x.crown?' 👑':''}${x.glasses?' 👓':''}${x.double?' ×2':''}${x.insure?' 🛡️':''}</span>`).join('');
+ let b;
+ if(rev){
+  b=S.res.map(r=>`<div class="res ${r.e?'ok':'no'}">${r.e?'✔':'✘'} ${esc(r.p.name)}՝ +${r.e}</div>`).join('')+
+  `<h3 style="margin:14px 0 4px">Ճիշտ պատասխան՝ ${esc(q.answer)}</h3><p class="ex">${esc(q.explanation)}</p><button class="btn" data-act="next">${S.qi===TOTAL-1?'Տեսնել արդյունքները':'Հաջորդ հարցը'}</button>`;
+ }else{
+  b=`<div class="turn">Հերթը՝ ${esc(p.name)}</div><h2 class="qt">${esc(q.text)}</h2>`;
+  b+=q.options?`<div class="opts">${S.shuf.map((o,i)=>`<button class="opt" data-act="pick" data-i="${i}" ${S.off.has(i)?'disabled':''}><b>${L[i]}</b>${esc(o)}</button>`).join('')}</div>`
+   :`<input id="ans" class="ans" inputmode="decimal" autocomplete="off" placeholder="Գրիր պատասխանը">`;
+  b+=`<div class="msg">${esc(S.err)}</div>${S.hintText?`<div class="hint">${esc(S.hintText)}</div>`:''}<div class="acts">`;
+  if(!q.options)b+=`<button class="btn" data-act="submit">Հաստատել</button><button class="btn sec" data-act="show">Ստուգել / Ցույց տալ լուծումը</button>`;
+  if(!S.hinted)b+=`<button class="btn sec" data-act="buy" data-id="hint" ${p.score<150?'disabled':''}>💡 Հուշում · 150</button>`;
+  if(pi===2&&!S.hinted&&!p.queen)b+=`<button class="btn sec" data-act="queen">👑 Թագուհու օգնություն (կես միավոր)</button>`;
+  b+='</div>';
+ }
+ return `<div class="card"><div class="top"><span class="pill">Փուլ ${pi+1} · ${esc(ph.name)}</span><span class="pill">${ph.points} միավոր</span><span class="pill">Հարց ${S.qi+1}/${TOTAL}</span>
+<div class="chips">${chips}</div><button class="btn sec" data-act="shop">🍯 Մեղրի խանութ</button></div><div class="bar"><i style="width:${(S.qi+(rev?1:0))/TOTAL*100}%"></i></div></div>
+<div class="main">${heroHTML()}<div class="card" style="animation:rise .35s">${b}</div></div>`;
+}
+const CRACKS=['M50 45L44 35L47 25L40 14L42 0','M50 45L60 38L58 28L68 18L72 0','M50 45L63 50L72 47L84 56L100 52','M50 45L40 54L30 52L18 62L0 60','M50 45L55 58L50 70L58 82L56 100','M50 45L44 60L38 74L28 86L30 100','M47 25L36 24L30 16','M72 47L78 38L90 36','M50 70L62 74L70 90'];
+const crackHTML=()=>`<svg class="crack ${S.screen==='over'?'still':''}" viewBox="0 0 100 100" preserveAspectRatio="xMidYMid slice" aria-hidden="true">${S.screen==='over'?'':'<rect width="100" height="100"/>'}${CRACKS.map((d,i)=>`<path class="d" pathLength="1" d="${d}" style="animation-delay:${i*.06}s"/>`).join('')}${CRACKS.map((d,i)=>`<path class="w" pathLength="1" d="${d}" style="animation-delay:${i*.06}s"/>`).join('')}</svg>`;
+function overHTML(){
+ const r=[...S.players].sort((a,b)=>b.score-a.score);
+ return `<div class="main"><div class="card hero"><div class="bubble">Բզզզ... ես այլևս չեմ դիմանում։</div>${bee('bzz','sad')}<div class="nm">Բզզիկ</div></div>
+<div class="card"><h1 style="margin:0 0 8px">Խաղն ավարտվեց</h1><p class="ex">Բզզիկը չափից շատ բարկացավ, և էկրանը ճաքեց։ Հաջորդ անգամ ավելի շատ ճիշտ պատասխաններ տուր, որ նա հանգստանա։</p>${r.map((x,i)=>`<div class="rank">${i+1}. ${esc(x.name)} — ${x.score} միավոր</div>`).join('')}<p class="ex">Հասար մինչև հարց ${S.qi+1}/${TOTAL}։</p><button class="btn" data-act="again">Նոր խաղ</button></div></div>`;
+}
+function finalHTML(){
+ const r=[...S.players].sort((a,b)=>b.score-a.score),best=r[0].score,w=r.filter(x=>x.score===best).map(x=>x.name).join(', ');
+ return `<div class="main"><div class="card hero ${S.anim}"><div class="bubble">${esc(S.hero.msg)}</div>${bee('queen','cheer')}<div class="nm">${NAMES.queen}</div></div>
+<div class="card"><h1 style="margin:0 0 8px">Վերջնական արդյունքներ</h1>${r.map((x,i)=>`<div class="rank">${i+1}. ${x.score===best?'★ ':''}${esc(x.name)} — ${x.score} միավոր</div>`).join('')}
+<p class="ex">${S.players.length>1?'Հաղթող՝ '+esc(w):'Քո արդյունքը՝ '+best+' միավոր'}</p><button class="btn" data-act="again">Նոր խաղ</button></div></div>`;
+}
+function shopHTML(){
+ const p=S.players[S.shopFor],ok=S.screen==='game'&&S.phase==='turn'&&S.shopFor===S.turn&&!S.hinted;
+ const tabs=S.players.length>1?`<div class="mode">${S.players.map((x,i)=>`<button class="btn ${i===S.shopFor?'':'off'}" data-act="tab" data-i="${i}">${esc(x.name)}</button>`).join('')}</div>`:'';
+ return `<div class="ov" data-act="close"><div class="card modal"><div class="shopbar"><div style="width:90px;flex:none">${bee('queen','happy')}</div><div><h2 style="margin:0">Մեղրի խանութ</h2><b>${esc(p.name)}՝ ${p.score} միավոր</b></div></div>${tabs}
+<p class="ex" style="margin:4px 0">Գնումները նվազեցնում են քո ընդհանուր միավորները։</p><div class="items">${ITEMS.map(it=>{
+  const own=(it.id==='crown'||it.id==='glasses')?p[it.id]:it.id==='double'?p.double:it.id==='insure'?p.insure:false;
+  const dis=own||p.score<it.c||(it.id==='hint'&&!ok);
+  return `<div class="it"><span class="ic">${it.i}</span><div><b>${it.n}</b><p>${it.d}${it.id==='hint'&&!ok?' Հասանելի է քո հերթի ժամանակ։':''}</p></div><button class="btn" data-act="buy" data-id="${it.id}" ${dis?'disabled':''}>${own?'Ունես':it.c+' ⬢'}</button></div>`}).join('')}</div>
+<button class="btn sec" data-act="close">Փակել</button></div></div>`;
+}
+function render(){
+ const d=$('#ans')?.value;document.querySelectorAll('.nm-in').forEach((x,i)=>S.names[i]=x.value);
+ const a=$('#app');a.innerHTML=S.screen==='start'?startHTML():S.screen==='game'?gameHTML():S.screen==='over'?overHTML():finalHTML();
+ if(S.shop)a.insertAdjacentHTML('beforeend',shopHTML());
+ document.querySelectorAll('.crack').forEach(x=>x.remove());
+ if(S.cracking||S.screen==='over')a.insertAdjacentHTML('afterend',crackHTML());
+ a.classList.toggle('quake',!!S.cracking);
+ const i=$('#ans');if(i&&!S.shop){if(d)i.value=d;i.focus({preventScroll:true})}
+ if(S.anim)setTimeout(()=>{S.anim=''},900);
+}
+function newQuestion(){const{q}=cq();S.shuf=q.options?[...q.options].sort(()=>Math.random()-.5):null;S.turn=0;S.res=[];startTurn()}
+function startTurn(){
+ const{pi,q}=cq();Object.assign(S,{hinted:false,half:false,retried:false,err:'',hintText:'',off:new Set(),phase:'turn'});
+ if(pi===2)hero('guard','idle','Ես պահում եմ Ոսկե մեղրահացը։ Ապացուցիր, որ արժանի ես։');
+ else if(!q.options)hero('bzz','think','Հմմ... հաշվենք միասին։');
+ else hero('bzz','idle','Ընտրիր ճիշտ տարբերակը։');
+ if(S.rage>=3)S.hero.msg='Այս անգամ ճիշտ պատասխանիր, թե չէ կբզզամ։';else if(S.rage<=-2)S.hero.msg='Դու հիանալի ես գնում։ Շարունակիր։';
+ render();
+}
+function showHint(){
+ const{q}=cq();S.hinted=true;
+ if(q.options){const w=S.shuf.map((o,i)=>i).filter(i=>S.shuf[i]!==q.answer).sort(()=>Math.random()-.5).slice(0,2);w.forEach(i=>S.off.add(i));hero('queen','idle','Հանեցի երկու սխալ տարբերակ։')}
+ else{S.hintText=q.hint;hero('queen','idle','Ահա իմ հուշումը։')}
+}
+function answer(ok,idx){
+ const p=cur();
+ if(!ok&&p.insure&&!S.retried){p.insure=false;S.retried=true;S.rage=Math.min(4,S.rage+1);S.err='Ապահովագրությունն աշխատեց՝ փորձիր նորից։';if(idx!=null)S.off.add(idx);hero('bzz','think','Ապահովագրությունն աշխատեց։');return render()}
+ let e=0;if(ok){e=S.half?cq().ph.points/2:cq().ph.points;if(p.double)e*=2}
+ p.double=false;finish(e);
+}
+function finish(e){
+ S.res.push({p:cur(),e});S.turn++;
+ if(S.turn<S.players.length)return startTurn();
+ S.res.forEach(r=>{r.p.score+=r.e;const n=S.rage+(r.e?-1:1);if(n>4)S.over=true;S.rage=Math.max(-3,Math.min(4,n))});S.phase='reveal';S.shopFor=0;
+ const g=cq().pi===2,win=S.res.some(r=>r.e);
+ const M=win?['Ապրե՜ս։ Ճիշտ է։','Հիանալի՜ է։ Դու ինձ ուրախացնում ես։','Դու հրաշք ես։ Բզզիկը երջանիկ է։','Դու մեղրի թագավորն ես։ Սիրում եմ քեզ։']:['Ոչինչ, հաջորդ անգամ կստացվի։','Հմմ... սխալ էր։','Էլի՞ սխալ։ Սկսում եմ բարկանալ։','Բզզզ։ Ես արդեն բարկացած եմ։','ԲԶԶԶԶ։ Ես կատաղած եմ։'];
+ hero(g?'guard':'bzz',win?'happy':'sad',win?M[Math.max(0,Math.min(3,-S.rage))]:M[Math.max(0,Math.min(4,S.rage))],win?'hop':'shake');
+ if(S.over){S.hero.msg='ԲԶԶԶԶԶ։ Վե՛րջ։ Էլ չեմ դիմանում։';S.cracking=true;setTimeout(()=>{S.cracking=false;S.screen='over';render()},2800)}
+ render();
+}
+const act={
+ mode:d=>{S.n=+d.n;render()},
+ start:()=>{render();S.players=Array.from({length:S.n},(_,i)=>({name:(S.names[i]||'').trim()||(S.n===1?'Խաղացող':'Թիմ '+(i+1)),score:0,queen:false,double:false,insure:false,crown:false,glasses:false}));S.screen='game';S.rage=0;S.qi=0;S.shopFor=0;newQuestion()},
+ pick:d=>answer(S.shuf[+d.i]===cq().q.answer,+d.i),
+ submit:()=>{const v=nums($('#ans').value);if(!v.length){S.err='Մուտքագրիր թիվ(եր)։';return render()}answer(same(v,cq().q.accepted))},
+ show:()=>finish(0),
+ queen:()=>{cur().queen=true;S.half=true;showHint();render()},
+ shop:()=>{S.shopFor=S.phase==='turn'?S.turn:0;S.shop=true;render()},
+ close:()=>{S.shop=false;render()},
+ tab:d=>{S.shopFor=+d.i;render()},
+ buy:d=>{
+  const it=ITEMS.find(x=>x.id===d.id),p=S.players[S.shop?S.shopFor:S.turn];
+  if(p.score<it.c)return;p.score-=it.c;
+  if(it.id==='hint'){showHint();S.shop=false}else p[it.id]=true;
+  render();
+ },
+ next:()=>{S.qi++;if(S.qi===TOTAL){S.screen='final';hero('queen','cheer','Շնորհավո՜ր։ Մեղրը քոնն է։','hop');render()}else newQuestion()},
+ again:()=>{S={screen:'start',n:S.n,names:S.names,shop:false,anim:'',rage:0};render()}
+};
+document.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(!b||b.disabled||(b.classList.contains('ov')&&e.target!==b)||S.cracking)return;act[b.dataset.act](b.dataset)});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='ans')act.submit();if(e.key==='Escape'&&S.shop)act.close()});
+S.hero={kind:'bzz',mood:'idle',msg:''};render();
+</script></body></html>
